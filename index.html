@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GhanaFix — Trusted Home Service Professionals, Anytime, Anywhere</title>
+<meta name="description" content="GhanaFix connects you with verified plumbers, electricians, cleaners, gas delivery and other skilled professionals across Ghana. Book in minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A2A43;
+    --navy-2:#0F3B5C;
+    --blue:#1565C0;
+    --orange:#FF7A2E;
+    --orange-2:#FFA35C;
+    --paper:#F6F9FC;
+    --white:#FFFFFF;
+    --ink:#122436;
+    --ink-soft:#4A6076;
+    --line: rgba(10,42,67,0.10);
+    --shadow: 0 20px 40px -20px rgba(10,42,67,0.25);
+    --shadow-sm: 0 8px 20px -10px rgba(10,42,67,0.20);
+    --radius: 20px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.02em;
+    margin:0;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace; letter-spacing:0.02em;}
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  section{padding:88px 0;}
+  @media (max-width:720px){ section{padding:56px 0;} }
+
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:15px 28px; border-radius:100px; font-weight:600; font-size:15px;
+    cursor:pointer; border:none; transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--orange); color:var(--white); box-shadow:0 10px 24px -8px rgba(255,122,46,0.55);}
+  .btn-primary:hover{background:#ff8a45; box-shadow:0 14px 28px -8px rgba(255,122,46,0.65);}
+  .btn-outline{background:transparent; color:var(--white); border:1.5px solid rgba(255,255,255,0.55);}
+  .btn-outline:hover{background:rgba(255,255,255,0.12); border-color:#fff;}
+  .btn-navy{background:var(--navy); color:#fff;}
+  .btn-navy:hover{background:var(--navy-2);}
+  .btn-block{width:100%;}
+  .btn-sm{padding:10px 18px; font-size:13.5px; border-radius:100px;}
+
+  /* Nav */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.85); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .logo{display:flex; align-items:center; gap:9px; font-family:'Space Grotesk'; font-weight:700; font-size:20px; color:var(--navy);}
+  .logo .dot{width:9px; height:9px; border-radius:50%; background:var(--orange); display:inline-block;}
+  .nav-links{display:flex; gap:30px; font-size:14.5px; font-weight:500; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--navy);}
+  .nav-cta{display:flex; gap:12px;}
+  .burger{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  @media (max-width: 900px){
+    .nav-links{display:none;}
+    .nav-cta .btn-navy{display:none;}
+    .burger{display:block;}
+  }
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 55%, #124a72 100%);
+    color:#fff; position:relative; overflow:hidden; padding:100px 0 60px;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:50px; align-items:center;}
+  @media (max-width:940px){ .hero-grid{grid-template-columns:1fr; text-align:left;} }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono'; font-size:12.5px;
+    color:var(--orange-2); background:rgba(255,122,46,0.12); border:1px solid rgba(255,122,46,0.35);
+    padding:7px 14px; border-radius:100px; margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(32px,5vw,54px); line-height:1.08; font-weight:700;}
+  .hero p.sub{font-size:18px; color:#C9DAE8; max-width:520px; margin-top:20px; line-height:1.55;}
+  .hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .hero-stats{display:flex; gap:34px; margin-top:46px; flex-wrap:wrap;}
+  .hero-stats div b{display:block; font-family:'Space Grotesk'; font-size:24px;}
+  .hero-stats div span{font-size:12.5px; color:#9FB6CB;}
+
+  /* Hero illustration: route from house to pro */
+  .hero-art{position:relative;}
+  .art-card{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15);
+    border-radius:24px; padding:28px; backdrop-filter:blur(6px);
+  }
+  .route-line{stroke-dasharray:6 8; animation:dash 3s linear infinite;}
+  @keyframes dash{ to{ stroke-dashoffset:-140; } }
+  .pulse{animation:pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{ 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.6; transform:scale(1.15);} }
+  @media (prefers-reduced-motion: reduce){ .route-line, .pulse{animation:none;} }
+
+  /* Section headers */
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head .eyebrow-dark{
+    font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--blue); text-transform:uppercase;
+    margin-bottom:12px; display:block;
+  }
+  .section-head h2{font-size:clamp(26px,3.4vw,38px); color:var(--navy); line-height:1.15;}
+  .section-head p{color:var(--ink-soft); font-size:16px; margin-top:14px; line-height:1.6;}
+  .center{text-align:center; margin-left:auto; margin-right:auto;}
+
+  /* Services */
+  .services-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:980px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--white); border-radius:var(--radius); padding:26px;
+    box-shadow:var(--shadow-sm); border:1px solid var(--line);
+    display:flex; flex-direction:column; gap:12px; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .service-card:hover{transform:translateY(-5px); box-shadow:var(--shadow);}
+  .icon-badge{
+    width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#FFF1E6,#FFE1CB); flex-shrink:0;
+  }
+  .icon-badge svg{width:24px; height:24px; stroke:var(--orange);}
+  .service-card h3{font-size:17px; color:var(--navy); font-weight:600; font-family:'Inter';}
+  .service-card p{font-size:14px; color:var(--ink-soft); line-height:1.5; flex-grow:1;}
+  .service-card .btn{margin-top:4px; align-self:flex-start;}
+
+  /* How it works */
+  .steps-wrap{position:relative;}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; position:relative;}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr;} }
+  .step{
+    background:var(--white); border-radius:var(--radius); padding:28px 22px; border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);
+  }
+  .step .num{font-family:'IBM Plex Mono'; font-size:13px; color:var(--orange); margin-bottom:14px; display:block;}
+  .step h3{font-size:16.5px; color:var(--navy); font-weight:600; font-family:'Inter'; line-height:1.4;}
+
+  /* Forms */
+  .form-section{background:var(--white);}
+  .form-panel{
+    background:var(--paper); border:1px solid var(--line); border-radius:28px; padding:40px;
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:40px;
+  }
+  @media (max-width:860px){ .form-panel{grid-template-columns:1fr; padding:26px;} }
+  .form-intro h2{font-size:28px; color:var(--navy);}
+  .form-intro p{color:var(--ink-soft); margin-top:14px; line-height:1.6; font-size:15px;}
+  .form-intro ul{margin:22px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:12px;}
+  .form-intro li{display:flex; gap:10px; font-size:14.5px; color:var(--ink-soft);}
+  .form-intro li svg{flex-shrink:0; width:18px; height:18px; stroke:var(--blue); margin-top:2px;}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:520px){ .form-grid{grid-template-columns:1fr;} }
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1/-1;}
+  label{font-size:13px; font-weight:600; color:var(--navy);}
+  input, select, textarea{
+    border:1.5px solid var(--line); background:var(--white); border-radius:12px; padding:12px 14px;
+    font-family:'Inter'; font-size:14.5px; color:var(--ink); outline:none; transition:border-color .15s ease;
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--blue);}
+  textarea{resize:vertical; min-height:90px;}
+  .file-field{
+    border:1.5px dashed var(--line); border-radius:12px; padding:14px; font-size:13.5px; color:var(--ink-soft);
+    background:var(--white); cursor:pointer;
+  }
+  .form-note{font-size:12.5px; color:var(--ink-soft); margin-top:16px; line-height:1.5;}
+  .success-box{
+    display:none; align-items:flex-start; gap:14px; background:#EAF7EE; border:1px solid #BEE6C8;
+    border-radius:16px; padding:20px; margin-top:18px;
+  }
+  .success-box.show{display:flex;}
+  .success-box svg{width:22px; height:22px; stroke:#1E8A45; flex-shrink:0; margin-top:2px;}
+  .success-box p{font-size:14.5px; color:#155C2A; line-height:1.5; margin:0;}
+
+  /* Gas section */
+  .gas-section{
+    background:linear-gradient(120deg, var(--navy) 0%, #163F5F 100%);
+    color:#fff; border-radius:32px; margin:0 24px; padding:56px;
+  }
+  @media (max-width:720px){ .gas-section{padding:32px 24px; border-radius:22px;} }
+  .gas-grid{display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center;}
+  @media (max-width:860px){ .gas-grid{grid-template-columns:1fr;} }
+  .gas-list{list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:14px;}
+  .gas-list li{display:flex; gap:12px; font-size:15px; color:#D7E4EE; align-items:flex-start;}
+  .gas-list li .tick{
+    width:22px; height:22px; border-radius:50%; background:rgba(255,122,46,0.18); border:1px solid rgba(255,122,46,0.5);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;
+  }
+  .gas-list li .tick svg{width:12px; height:12px; stroke:var(--orange-2);}
+  .gas-visual{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:24px;
+    padding:36px; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* Why choose */
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:980px){ .why-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .why-grid{grid-template-columns:1fr;} }
+  .why-card{
+    background:var(--white); border-radius:18px; padding:24px; border:1px solid var(--line);
+    text-align:left;
+  }
+  .why-card .icon-badge{background:linear-gradient(135deg,#E6F0FB,#D3E6F8); margin-bottom:14px;}
+  .why-card .icon-badge svg{stroke:var(--blue);}
+  .why-card h3{font-size:15.5px; color:var(--navy); font-family:'Inter'; font-weight:600;}
+  .why-card p{font-size:13.5px; color:var(--ink-soft); margin-top:6px; line-height:1.5;}
+
+  /* Testimonials */
+  .test-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:900px){ .test-grid{grid-template-columns:1fr;} }
+  .test-card{
+    background:var(--white); border-radius:20px; padding:26px; border:1px solid var(--line); box-shadow:var(--shadow-sm);
+  }
+  .stars{color:var(--orange); font-size:15px; letter-spacing:2px; margin-bottom:12px;}
+  .test-card p.quote{font-size:14.5px; color:var(--ink); line-height:1.6;}
+  .test-who{display:flex; align-items:center; gap:12px; margin-top:18px;}
+  .avatar{width:40px; height:40px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:600; font-size:14px;}
+  .test-who .name{font-size:14px; font-weight:600; color:var(--navy);}
+  .test-who .loc{font-size:12.5px; color:var(--ink-soft);}
+
+  /* About */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start;}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .mv-card{background:var(--white); border:1px solid var(--line); border-radius:18px; padding:24px; margin-bottom:18px; box-shadow:var(--shadow-sm);}
+  .mv-card span.mono{color:var(--blue); font-size:12px;}
+  .mv-card h3{margin-top:8px; font-size:19px; color:var(--navy); font-family:'Inter'; font-weight:600;}
+  .mv-card p{margin-top:8px; font-size:14.5px; color:var(--ink-soft); line-height:1.6;}
+
+  /* Contact */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-list{display:flex; flex-direction:column; gap:16px; margin-top:24px;}
+  .contact-item{display:flex; align-items:center; gap:14px; background:var(--white); border:1px solid var(--line); border-radius:14px; padding:16px 18px;}
+  .contact-item .icon-badge{width:40px; height:40px; border-radius:12px;}
+  .contact-item .icon-badge svg{width:20px; height:20px;}
+  .contact-item div p{margin:0; font-size:13px; color:var(--ink-soft);}
+  .contact-item div b{font-size:14.5px; color:var(--navy);}
+  .map-placeholder{
+    background:repeating-linear-gradient(45deg, #E7EEF4, #E7EEF4 10px, #DEE8F0 10px, #DEE8F0 20px);
+    border-radius:18px; border:1px solid var(--line); min-height:220px; display:flex; align-items:center; justify-content:center;
+    color:var(--ink-soft); font-size:13.5px; margin-top:16px;
+  }
+
+  /* Footer */
+  footer{background:var(--navy); color:#B9CBDA; padding:56px 0 28px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px;}
+  @media (max-width:760px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+  .footer-grid h4{color:#fff; font-size:14px; margin-bottom:16px; font-family:'Inter'; font-weight:600;}
+  .footer-grid a{display:block; font-size:13.5px; margin-bottom:10px; color:#B9CBDA;}
+  .footer-grid a:hover{color:#fff;}
+  .footer-logo{display:flex; align-items:center; gap:9px; font-family:'Space Grotesk'; font-weight:700; font-size:19px; color:#fff; margin-bottom:14px;}
+  .social-row{display:flex; gap:12px; margin-top:16px;}
+  .social-row a{
+    width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex;
+    align-items:center; justify-content:center; margin:0;
+  }
+  .social-row svg{width:16px; height:16px; stroke:#fff;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1); margin-top:44px; padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12.5px; color:#7F9AB1;}
+
+  ::selection{background:var(--orange); color:#fff;}
+  :focus-visible{outline:2px solid var(--orange); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo"><span class="dot"></span>GhanaFix</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#how">How it Works</a>
+      <a href="#gas">Gas Delivery</a>
+      <a href="#provider">Become a Provider</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#booking" class="btn btn-navy btn-sm">Book a Service</a>
+    </div>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display==='flex' ? 'none':'flex'">
+      <svg width="24" height="24" fill="none" stroke="#0A2A43" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">● Now booking across Greater Accra, Kumasi &amp; beyond</span>
+      <h1>Find Trusted Home Service Professionals in Minutes</h1>
+      <p class="sub">Book verified plumbers, electricians, cleaners, gas refill services, and other skilled professionals anywhere in Ghana — GhanaFix connects you, anytime, anywhere.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">Book a Service</a>
+        <a href="#provider" class="btn btn-outline">Become a Provider</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>16</b><span>Regions covered</span></div>
+        <div><b>2,000+</b><span>Verified professionals</span></div>
+        <div><b>&lt; 45 min</b><span>Average match time</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="art-card">
+        <svg viewBox="0 0 360 280" width="100%">
+          <!-- house -->
+          <g>
+            <rect x="30" y="150" width="90" height="70" rx="6" fill="#123653"/>
+            <polygon points="20,150 75,110 130,150" fill="#FF7A2E"/>
+            <rect x="60" y="180" width="24" height="40" rx="3" fill="#0A2A43"/>
+            <rect x="94" y="165" width="16" height="16" rx="2" fill="#0A2A43"/>
+          </g>
+          <!-- route -->
+          <path class="route-line" d="M120 190 C 180 210, 220 140, 280 120" stroke="#FFA35C" stroke-width="2.5" fill="none"/>
+          <!-- pro pin -->
+          <g transform="translate(280,90)">
+            <circle class="pulse" cx="0" cy="0" r="26" fill="rgba(255,122,46,0.18)"/>
+            <circle cx="0" cy="0" r="16" fill="#FF7A2E"/>
+            <path d="M-6 2 a6 6 0 1 1 12 0 z" fill="#0A2A43" transform="translate(0,-2)"/>
+            <circle cx="0" cy="-4" r="4" fill="#0A2A43"/>
+          </g>
+          <!-- customer pin -->
+          <g transform="translate(120,190)">
+            <circle cx="0" cy="0" r="10" fill="#1565C0"/>
+          </g>
+          <text x="10" y="255" fill="#9FB6CB" font-family="IBM Plex Mono" font-size="11">CUSTOMER</text>
+          <text x="228" y="60" fill="#9FB6CB" font-family="IBM Plex Mono" font-size="11">VERIFIED PRO</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-dark">What we offer</span>
+      <h2>Every trade your home needs, one platform</h2>
+      <p>From a leaking pipe to a full gas cylinder exchange, GhanaFix matches you with a verified professional for the job.</p>
+    </div>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--white);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-dark">How it works</span>
+      <h2>From problem to solved, in four steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h3>Choose your service</h3></div>
+      <div class="step"><span class="num">02</span><h3>Submit your booking</h3></div>
+      <div class="step"><span class="num">03</span><h3>We match you with a verified professional</h3></div>
+      <div class="step"><span class="num">04</span><h3>Your job gets completed safely and quickly</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="booking">
+  <div class="wrap">
+    <div class="form-panel">
+      <div class="form-intro">
+        <span class="eyebrow-dark">Book a service</span>
+        <h2>Tell us what you need fixed</h2>
+        <p>Fill in the details below and a verified professional will reach out to confirm your job. No payment is required to book.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Verified, background-checked professionals</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Matched based on your location and service</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Confirmation sent by SMS, WhatsApp, or email</li>
+        </ul>
+      </div>
+      <div>
+        <form id="bookingForm" onsubmit="return handleBooking(event)">
+          <div class="form-grid">
+            <div class="field"><label>Full Name</label><input required type="text" placeholder="e.g. Kwame Mensah"></div>
+            <div class="field"><label>Phone Number</label><input required type="tel" placeholder="024 000 0000"></div>
+            <div class="field"><label>Email (optional)</label><input type="email" placeholder="you@example.com"></div>
+            <div class="field"><label>Service Required</label>
+              <select required>
+                <option value="">Select a service</option>
+                <option>Plumbing</option><option>Electrical Services</option><option>Carpentry</option>
+                <option>Painting</option><option>House Cleaning</option><option>Appliance Repair</option>
+                <option>Air Conditioner Installation &amp; Repair</option><option>Roofing</option>
+                <option>Pest Control</option><option>Masonry</option><option>Welding</option>
+                <option>Gardening</option><option>Moving Services</option><option>Water Tank Cleaning</option>
+                <option>Gas Filling &amp; Gas Cylinder Delivery</option><option>General Handyman</option>
+              </select>
+            </div>
+            <div class="field"><label>Region</label>
+              <select required>
+                <option value="">Select region</option>
+                <option>Greater Accra</option><option>Ashanti</option><option>Western</option>
+                <option>Eastern</option><option>Central</option><option>Volta</option>
+                <option>Northern</option><option>Bono</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>City / Town</label><input required type="text" placeholder="e.g. Tema"></div>
+            <div class="field full"><label>Exact Location</label><input required type="text" placeholder="House number, landmark or GPS address"></div>
+            <div class="field"><label>Preferred Date</label><input required type="date"></div>
+            <div class="field"><label>Preferred Time</label><input required type="time"></div>
+            <div class="field"><label>Payment Method</label>
+              <select required>
+                <option value="">Select payment method</option>
+                <option>Mobile Money (MTN/Vodafone/AirtelTigo)</option>
+                <option>Cash on Completion</option>
+                <option>Bank Transfer</option>
+              </select>
+            </div>
+            <div class="field full"><label>Description of the Problem</label><textarea required placeholder="Tell us briefly what needs fixing..."></textarea></div>
+            <div class="field full"><label>Upload Photos (optional)</label><input type="file" class="file-field" accept="image/*" multiple></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Book Now</button>
+          <div class="success-box" id="bookingSuccess">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+            <p>Thank you for choosing GhanaFix! Your booking has been received. A verified professional will contact you shortly.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gas">
+  <div class="wrap">
+    <div class="gas-section">
+      <div class="gas-grid">
+        <div>
+          <span class="eyebrow">Gas Filling &amp; Delivery</span>
+          <h2 style="font-size:clamp(24px,3vw,32px); margin-top:16px;">Never run out of gas at home again</h2>
+          <p style="color:#C9DAE8; margin-top:12px; line-height:1.6; font-size:15px;">Request LPG cylinder refills, home delivery, or a full cylinder exchange from a verified GhanaFix gas partner — including emergency same-day delivery.</p>
+          <ul class="gas-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>LPG cylinder refill</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Home gas delivery</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Cylinder exchange</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Commercial gas supply</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Emergency gas delivery</li>
+          </ul>
+          <a href="#booking" class="btn btn-primary" style="margin-top:28px;">Request Gas Delivery</a>
+        </div>
+        <div class="gas-visual">
+          <svg viewBox="0 0 200 220" width="70%">
+            <rect x="60" y="40" width="80" height="140" rx="16" fill="#FF7A2E"/>
+            <rect x="80" y="20" width="40" height="24" rx="8" fill="#123653"/>
+            <rect x="90" y="6" width="20" height="18" rx="6" fill="#0A2A43"/>
+            <circle cx="100" cy="120" r="26" fill="rgba(10,42,67,0.25)"/>
+            <path d="M100 100 c10 14 10 22 0 32 c-10-10-10-18 0-32z" fill="#fff"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="provider">
+  <div class="wrap">
+    <div class="form-panel">
+      <div class="form-intro">
+        <span class="eyebrow-dark">For professionals</span>
+        <h2>Grow your trade with GhanaFix</h2>
+        <p>Join our network of verified artisans and get matched with customers looking for your exact skill, in your area.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Steady stream of local job requests</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Get paid for the skills you already have</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Build your reputation with customer ratings</li>
+        </ul>
+      </div>
+      <div>
+        <form id="providerForm" onsubmit="return handleProvider(event)">
+          <div class="form-grid">
+            <div class="field"><label>Full Name</label><input required type="text" placeholder="e.g. Ama Owusu"></div>
+            <div class="field"><label>Phone Number</label><input required type="tel" placeholder="024 000 0000"></div>
+            <div class="field"><label>Email</label><input required type="email" placeholder="you@example.com"></div>
+            <div class="field"><label>Profession / Trade</label>
+              <select required>
+                <option value="">Select your trade</option>
+                <option>Plumber</option><option>Electrician</option><option>Carpenter</option>
+                <option>Painter</option><option>Cleaner</option><option>Appliance Technician</option>
+                <option>AC Technician</option><option>Roofer</option><option>Pest Control Specialist</option>
+                <option>Mason</option><option>Welder</option><option>Gardener</option>
+                <option>Mover</option><option>Gas Technician</option><option>Handyman</option>
+              </select>
+            </div>
+            <div class="field"><label>Years of Experience</label><input required type="number" min="0" placeholder="e.g. 5"></div>
+            <div class="field"><label>Region</label>
+              <select required>
+                <option value="">Select region</option>
+                <option>Greater Accra</option><option>Ashanti</option><option>Western</option>
+                <option>Eastern</option><option>Central</option><option>Volta</option>
+                <option>Northern</option><option>Bono</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>City</label><input required type="text" placeholder="e.g. Kumasi"></div>
+            <div class="field"><label>Upload National ID</label><input required type="file" class="file-field" accept="image/*,.pdf"></div>
+            <div class="field"><label>Upload Certificates (optional)</label><input type="file" class="file-field" accept="image/*,.pdf" multiple></div>
+            <div class="field full"><label>Upload Profile Photo</label><input required type="file" class="file-field" accept="image/*"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Join GhanaFix</button>
+          <div class="success-box" id="providerSuccess">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+            <p>Welcome to GhanaFix! Your application has been received. Our team will verify your details and be in touch shortly.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-dark">Why GhanaFix</span>
+      <h2>Built for trust, from booking to job done</h2>
+    </div>
+    <div class="why-grid" id="why-grid"></div>
+  </div>
+</section>
+
+<section style="background:var(--white);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-dark">Testimonials</span>
+      <h2>What our customers are saying</h2>
+    </div>
+    <div class="test-grid" id="test-grid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-dark">About us</span>
+      <h2>Building Ghana's most trusted home services marketplace</h2>
+      <p>GhanaFix connects customers with reliable, verified professionals — while creating real employment opportunities for skilled artisans across the country.</p>
+    </div>
+    <div class="about-grid">
+      <div class="mv-card">
+        <span class="mono">MISSION</span>
+        <h3>Simple, fast, trustworthy</h3>
+        <p>To make home services simple, fast, and trustworthy for every household in Ghana.</p>
+      </div>
+      <div class="mv-card">
+        <span class="mono">VISION</span>
+        <h3>Africa's leading platform</h3>
+        <p>To become Africa's leading on-demand home services platform, connecting millions of customers with skilled professionals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--white);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-dark">Contact</span>
+      <h2>We're here to help</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#FF7A2E" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div><b>055 359 0179</b><p>Phone &amp; SMS support</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="icon-badge" style="background:linear-gradient(135deg,#E6F9EC,#CFF3DB);"><svg viewBox="0 0 24 24" fill="none" stroke="#1E8A45" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            <div><b>Chat on WhatsApp</b><p>Fastest way to reach us</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="icon-badge" style="background:linear-gradient(135deg,#E6F0FB,#D3E6F8);"><svg viewBox="0 0 24 24" fill="none" stroke="#1565C0" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg></div>
+            <div><b>ghanafix50@gmail.com</b><p>Email us anytime</p></div>
+          </div>
+        </div>
+        <div class="map-placeholder">Google Maps location will appear here</div>
+      </div>
+      <div>
+        <form onsubmit="event.preventDefault(); alert('Thanks! We will get back to you shortly.');">
+          <div class="field" style="margin-bottom:16px;"><label>Full Name</label><input required type="text"></div>
+          <div class="field" style="margin-bottom:16px;"><label>Email</label><input required type="email"></div>
+          <div class="field" style="margin-bottom:16px;"><label>Message</label><textarea required></textarea></div>
+          <button class="btn btn-navy btn-block" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block;"></span>GhanaFix</div>
+        <p style="font-size:13.5px; line-height:1.6; max-width:260px;">Connecting you to trusted professionals, anytime, anywhere in Ghana.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>For Users</h4>
+        <a href="#booking">Book a Service</a>
+        <a href="#provider">Become a Provider</a>
+        <a href="#gas">Gas Delivery</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GhanaFix. All rights reserved.</span>
+      <span>Made for the trades that keep Ghana running.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const icons = {
+    plumbing:'<path d="M14 4l6 6-3 3-6-6z"/><path d="M10 14 4 20"/><path d="M14 4 4 14v6h6L20 10"/>',
+    electrical:'<path d="M13 2 3 14h7l-1 8 10-12h-7z"/>',
+    carpentry:'<path d="M14.7 6.3 17.7 3.3a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4L17.7 9.3M14.7 6.3 3 18l2 2L16.7 8.3M14.7 6.3l2 2"/>',
+    painting:'<path d="M18 2 22 6 12 16l-5 1 1-5z"/><path d="M9 15 3 21"/>',
+    cleaning:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>',
+    appliance:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="15" r="3"/><path d="M9 7h.01M13 7h.01"/>',
+    ac:'<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/>',
+    roofing:'<path d="M3 12 12 4l9 8M5 11v9h14v-9"/>',
+    pest:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/>',
+    masonry:'<rect x="3" y="10" width="8" height="5"/><rect x="13" y="10" width="8" height="5"/><rect x="7" y="5" width="8" height="5"/>',
+    welding:'<path d="M9 6 5 10l9 9 4-4z"/><path d="M13 5l6 6"/>',
+    gardening:'<path d="M12 22V12"/><path d="M12 12C7 12 4 8 4 4c4 0 8 3 8 8z"/><path d="M12 12c5 0 8-4 8-8-4 0-8 3-8 8z"/>',
+    moving:'<rect x="2" y="9" width="14" height="9" rx="1"/><path d="M16 12h3l3 3v3h-6z"/><circle cx="6" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',
+    tank:'<path d="M6 3h12v6a6 6 0 0 1-12 0z"/><path d="M9 21h6M12 15v6"/>',
+    gas:'<path d="M9 2h6v4H9z"/><rect x="7" y="6" width="10" height="16" rx="3"/><path d="M12 11c1.5 2 1.5 3 0 5-1.5-2-1.5-3 0-5z"/>',
+    handyman:'<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2z"/>'
+  };
+  const services = [
+    ["plumbing","Plumbing","Leaks, pipe installs, drainage and bathroom fittings handled fast."],
+    ["electrical","Electrical Services","Wiring, sockets, lighting and safety inspections by certified electricians."],
+    ["carpentry","Carpentry","Custom furniture, repairs, doors and cabinetry work."],
+    ["painting","Painting","Interior and exterior painting with clean, lasting finishes."],
+    ["cleaning","House Cleaning","Regular or deep cleaning for homes and offices."],
+    ["appliance","Appliance Repair","Fridges, washing machines, ovens and more, fixed on-site."],
+    ["ac","AC Installation & Repair","Installation, servicing and repair of air conditioning units."],
+    ["roofing","Roofing","Roof repairs, replacements and leak-proofing."],
+    ["pest","Pest Control","Safe, effective treatment for household pests and rodents."],
+    ["masonry","Masonry","Block work, plastering, tiling and structural repairs."],
+    ["welding","Welding","Gates, burglar-proofing, railings and metal fabrication."],
+    ["gardening","Gardening","Landscaping, lawn care and garden maintenance."],
+    ["moving","Moving Services","Reliable help for home and office relocations."],
+    ["tank","Water Tank Cleaning","Thorough cleaning and disinfection of storage tanks."],
+    ["gas","Gas Filling & Delivery","LPG refills, cylinder exchange and emergency delivery."],
+    ["handyman","General Handyman","Small fixes and odd jobs handled by a skilled all-rounder."]
+  ];
+  document.getElementById('services-grid').innerHTML = services.map(([key,name,desc]) => `
+    <div class="service-card">
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg></div>
+      <h3>${name}</h3>
+      <p>${desc}</p>
+      <a href="#booking" class="btn btn-navy btn-sm">Book Now</a>
+    </div>`).join('');
+
+  const whyIcons = {
+    verified:'<path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+    fast:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+    price:'<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+    safe:'<path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/>',
+    easy:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>',
+    ratings:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1z"/>',
+    updates:'<path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2v10l6 3"/>',
+    nation:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>'
+  };
+  const why = [
+    ["verified","Verified Professionals","Every provider passes ID and skill verification before joining."],
+    ["fast","Fast Response","Get matched with a nearby professional in under an hour."],
+    ["price","Affordable Pricing","Transparent, fair rates with no hidden charges."],
+    ["safe","Safe & Secure","Background-checked professionals you can trust in your home."],
+    ["easy","Easy Booking","Book in minutes from your phone, no app download required."],
+    ["ratings","Customer Ratings","Real reviews from real customers guide every match."],
+    ["updates","Real-Time Updates","Stay informed from booking to job completion."],
+    ["nation","Nationwide Expansion","Growing steadily across all regions of Ghana."]
+  ];
+  document.getElementById('why-grid').innerHTML = why.map(([key,name,desc]) => `
+    <div class="why-card">
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${whyIcons[key]}</svg></div>
+      <h3>${name}</h3>
+      <p>${desc}</p>
+    </div>`).join('');
+
+  const testimonials = [
+    ["Adjoa B.","Accra","GhanaFix connected me with a plumber within the hour. Professional, courteous, and fixed the leak the same day.",5],
+    ["Kofi A.","Kumasi","I requested a gas cylinder exchange in the evening and it arrived within 40 minutes. Excellent service.",5],
+    ["Linda O.","Tema","Booking was so simple. The electrician who came was verified and knew exactly what he was doing.",5]
+  ];
+  document.getElementById('test-grid').innerHTML = testimonials.map(([name,loc,quote,stars]) => `
+    <div class="test-card">
+      <div class="stars">${'★'.repeat(stars)}</div>
+      <p class="quote">"${quote}"</p>
+      <div class="test-who">
+        <div class="avatar">${name.split(' ').map(n=>n[0]).join('')}</div>
+        <div><div class="name">${name}</div><div class="loc">${loc}</div></div>
+      </div>
+    </div>`).join('');
+
+  function handleBooking(e){
+    e.preventDefault();
+    document.getElementById('bookingSuccess').classList.add('show');
+    e.target.reset();
+    return false;
+  }
+  function handleProvider(e){
+    e.preventDefault();
+    document.getElementById('providerSuccess').classList.add('show');
+    e.target.reset();
+    return false;
+  }
+</script>
+
+</body>
+</html>
