@@ -387,12 +387,15 @@
       </div>
       <div>
         <form id="bookingForm" onsubmit="return handleBooking(event)">
+          <input type="hidden" name="access_key" value="ffbfde8a-a242-46e8-a779-025fbdc70926">
+          <input type="hidden" name="subject" value="New GhanaFix Booking Request">
+          <input type="hidden" name="from_name" value="GhanaFix Website">
           <div class="form-grid">
-            <div class="field"><label>Full Name</label><input required type="text" placeholder="e.g. Kwame Mensah"></div>
-            <div class="field"><label>Phone Number</label><input required type="tel" placeholder="024 000 0000"></div>
-            <div class="field"><label>Email (optional)</label><input type="email" placeholder="you@example.com"></div>
+            <div class="field"><label>Full Name</label><input required type="text" name="Full Name" placeholder="e.g. Kwame Mensah"></div>
+            <div class="field"><label>Phone Number</label><input required type="tel" name="Phone Number" placeholder="024 000 0000"></div>
+            <div class="field"><label>Email (optional)</label><input type="email" name="Email" placeholder="you@example.com"></div>
             <div class="field"><label>Service Required</label>
-              <select required>
+              <select required name="Service Required">
                 <option value="">Select a service</option>
                 <option>Plumbing</option><option>Electrical Services</option><option>Carpentry</option>
                 <option>Painting</option><option>House Cleaning</option><option>Appliance Repair</option>
@@ -403,27 +406,27 @@
               </select>
             </div>
             <div class="field"><label>Region</label>
-              <select required>
+              <select required name="Region">
                 <option value="">Select region</option>
                 <option>Greater Accra</option><option>Ashanti</option><option>Western</option>
                 <option>Eastern</option><option>Central</option><option>Volta</option>
                 <option>Northern</option><option>Bono</option><option>Other</option>
               </select>
             </div>
-            <div class="field"><label>City / Town</label><input required type="text" placeholder="e.g. Tema"></div>
-            <div class="field full"><label>Exact Location</label><input required type="text" placeholder="House number, landmark or GPS address"></div>
-            <div class="field"><label>Preferred Date</label><input required type="date"></div>
-            <div class="field"><label>Preferred Time</label><input required type="time"></div>
+            <div class="field"><label>City / Town</label><input required type="text" name="City/Town" placeholder="e.g. Tema"></div>
+            <div class="field full"><label>Exact Location</label><input required type="text" name="Exact Location" placeholder="House number, landmark or GPS address"></div>
+            <div class="field"><label>Preferred Date</label><input required type="date" name="Preferred Date"></div>
+            <div class="field"><label>Preferred Time</label><input required type="time" name="Preferred Time"></div>
             <div class="field"><label>Payment Method</label>
-              <select required>
+              <select required name="Payment Method">
                 <option value="">Select payment method</option>
                 <option>Mobile Money (MTN/Vodafone/AirtelTigo)</option>
                 <option>Cash on Completion</option>
                 <option>Bank Transfer</option>
               </select>
             </div>
-            <div class="field full"><label>Description of the Problem</label><textarea required placeholder="Tell us briefly what needs fixing..."></textarea></div>
-            <div class="field full"><label>Upload Photos (optional)</label><input type="file" class="file-field" accept="image/*" multiple></div>
+            <div class="field full"><label>Description of the Problem</label><textarea required name="Description" placeholder="Tell us briefly what needs fixing..."></textarea></div>
+            <div class="field full"><label>Upload Photos (optional)</label><input type="file" class="file-field" name="Photos" accept="image/*" multiple></div>
           </div>
           <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Book Now</button>
           <div class="success-box" id="bookingSuccess">
@@ -482,12 +485,15 @@
       </div>
       <div>
         <form id="providerForm" onsubmit="return handleProvider(event)">
+          <input type="hidden" name="access_key" value="ffbfde8a-a242-46e8-a779-025fbdc70926">
+          <input type="hidden" name="subject" value="New GhanaFix Provider Application">
+          <input type="hidden" name="from_name" value="GhanaFix Website">
           <div class="form-grid">
-            <div class="field"><label>Full Name</label><input required type="text" placeholder="e.g. Ama Owusu"></div>
-            <div class="field"><label>Phone Number</label><input required type="tel" placeholder="024 000 0000"></div>
-            <div class="field"><label>Email</label><input required type="email" placeholder="you@example.com"></div>
+            <div class="field"><label>Full Name</label><input required type="text" name="Full Name" placeholder="e.g. Ama Owusu"></div>
+            <div class="field"><label>Phone Number</label><input required type="tel" name="Phone Number" placeholder="024 000 0000"></div>
+            <div class="field"><label>Email</label><input required type="email" name="Email" placeholder="you@example.com"></div>
             <div class="field"><label>Profession / Trade</label>
-              <select required>
+              <select required name="Profession/Trade">
                 <option value="">Select your trade</option>
                 <option>Plumber</option><option>Electrician</option><option>Carpenter</option>
                 <option>Painter</option><option>Cleaner</option><option>Appliance Technician</option>
@@ -496,19 +502,19 @@
                 <option>Mover</option><option>Gas Technician</option><option>Handyman</option>
               </select>
             </div>
-            <div class="field"><label>Years of Experience</label><input required type="number" min="0" placeholder="e.g. 5"></div>
+            <div class="field"><label>Years of Experience</label><input required type="number" min="0" name="Years of Experience" placeholder="e.g. 5"></div>
             <div class="field"><label>Region</label>
-              <select required>
+              <select required name="Region">
                 <option value="">Select region</option>
                 <option>Greater Accra</option><option>Ashanti</option><option>Western</option>
                 <option>Eastern</option><option>Central</option><option>Volta</option>
                 <option>Northern</option><option>Bono</option><option>Other</option>
               </select>
             </div>
-            <div class="field"><label>City</label><input required type="text" placeholder="e.g. Kumasi"></div>
-            <div class="field"><label>Upload National ID</label><input required type="file" class="file-field" accept="image/*,.pdf"></div>
-            <div class="field"><label>Upload Certificates (optional)</label><input type="file" class="file-field" accept="image/*,.pdf" multiple></div>
-            <div class="field full"><label>Upload Profile Photo</label><input required type="file" class="file-field" accept="image/*"></div>
+            <div class="field"><label>City</label><input required type="text" name="City" placeholder="e.g. Kumasi"></div>
+            <div class="field"><label>Upload National ID</label><input required type="file" class="file-field" name="National ID" accept="image/*,.pdf"></div>
+            <div class="field"><label>Upload Certificates (optional)</label><input type="file" class="file-field" name="Certificates" accept="image/*,.pdf" multiple></div>
+            <div class="field full"><label>Upload Profile Photo</label><input required type="file" class="file-field" name="Profile Photo" accept="image/*"></div>
           </div>
           <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Join GhanaFix</button>
           <div class="success-box" id="providerSuccess">
@@ -725,16 +731,39 @@
       </div>
     </div>`).join('');
 
+  async function submitToWeb3Forms(form, successId){
+    const btn = form.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    try{
+      const formData = new FormData(form);
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      const result = await res.json();
+      if(result.success){
+        document.getElementById(successId).classList.add('show');
+        form.reset();
+      } else {
+        alert('Something went wrong sending your request. Please try again or contact us directly.');
+      }
+    } catch(err){
+      alert('Network error — please check your connection and try again.');
+    } finally {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
+  }
   function handleBooking(e){
     e.preventDefault();
-    document.getElementById('bookingSuccess').classList.add('show');
-    e.target.reset();
+    submitToWeb3Forms(e.target, 'bookingSuccess');
     return false;
   }
   function handleProvider(e){
     e.preventDefault();
-    document.getElementById('providerSuccess').classList.add('show');
-    e.target.reset();
+    submitToWeb3Forms(e.target, 'providerSuccess');
     return false;
   }
 </script>
